@@ -1,0 +1,35 @@
+[project]
+name = "electricity-demand"
+version = "0.1.0"
+description = "Chronological electricity demand forecasting for Dayton, Ohio."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "pyarrow>=12",
+  "pyyaml>=6",
+  "requests>=2.31",
+  "scikit-learn>=1.3",
+  "streamlit>=1.40",
+  "xgboost>=2.0",
+]
+
+[project.optional-dependencies]
+analysis = ["duckdb>=1.0", "jupyterlab>=4"]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["electricity_demand*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "live: tests that call external APIs",
+]

@@ -1,0 +1,62 @@
+region: DAYTON
+
+load:
+  file: data/raw/load/DAYTON_hourly.csv
+  target_column: DAYTON_MW
+  datetime_column: Datetime
+
+weather:
+  api_url: https://archive-api.open-meteo.com/v1/archive
+  latitude: 39.7589
+  longitude: -84.1916
+  # Kaggle provides timezone-naive labels. This project assumes they represent
+  # Dayton local time; see README limitations.
+  timezone: America/New_York
+  model: era5
+  cache_dir: data/cache/weather
+  units:
+    temperature_unit: celsius
+    wind_speed_unit: ms
+    precipitation_unit: mm
+  required_variables:
+    - temperature_2m
+    - relative_humidity_2m
+    - dew_point_2m
+    - apparent_temperature
+    - pressure_msl
+    - surface_pressure
+    - precipitation
+    - rain
+    - snowfall
+    - cloud_cover
+    - cloud_cover_low
+    - cloud_cover_mid
+    - cloud_cover_high
+    - shortwave_radiation
+    - direct_radiation
+    - diffuse_radiation
+    - direct_normal_irradiance
+    - sunshine_duration
+    - wind_speed_10m
+    - wind_speed_100m
+    - wind_direction_10m
+    - wind_direction_100m
+    - et0_fao_evapotranspiration
+    - weather_code
+    - vapour_pressure_deficit
+    - soil_temperature_0_to_7cm
+    - soil_temperature_7_to_28cm
+    - soil_temperature_28_to_100cm
+    - soil_temperature_100_to_255cm
+    - soil_moisture_0_to_7cm
+    - soil_moisture_7_to_28cm
+    - soil_moisture_28_to_100cm
+    - soil_moisture_100_to_255cm
+  optional_variables:
+    - wind_gusts_10m
+    - snow_depth
+
+outputs:
+  merged_parquet: data/processed/dayton_usage_weather.parquet
+  modeling_input_parquet: data/processed/dayton_usage_weather_cleaned.parquet
+  write_csv: false

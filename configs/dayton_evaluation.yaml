@@ -1,0 +1,26 @@
+region: DAYTON
+
+input:
+  modeling_features: data/modeling/dayton_modeling_features.parquet
+  predictions: data/modeling/final_xgboost_predictions.parquet
+  target_column: DAYTON_MW
+  timestamp_column: timestamp_local
+
+forecast:
+  horizons: [1, 24]
+
+analysis:
+  model_stage: final_refit_model
+  split: test
+  top_outliers: 25
+  thresholds_mw: [25, 50, 100, 200]
+
+outputs:
+  enriched_errors: data/modeling/final_xgboost_error_rows.parquet
+  summary: data/modeling/final_xgboost_error_summary.csv
+  by_hour: data/modeling/final_xgboost_error_by_hour.csv
+  by_month: data/modeling/final_xgboost_error_by_month.csv
+  by_load_bin: data/modeling/final_xgboost_error_by_load_bin.csv
+  outliers: data/modeling/final_xgboost_error_outliers.csv
+  model_comparison: data/modeling/final_xgboost_model_comparison.csv
+  alert_thresholds: data/modeling/final_xgboost_alert_thresholds.csv

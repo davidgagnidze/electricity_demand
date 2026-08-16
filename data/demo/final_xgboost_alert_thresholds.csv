@@ -1,0 +1,9 @@
+scope,threshold,load_mw
+train,min,982.0
+train,p50,2016.0
+train,p75,2286.0
+train,p90,2560.0
+train,p95,2749.0
+train,p99,3142.0
+train,max,3746.0
+train,mean,2042.864546883716

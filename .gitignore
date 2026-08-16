@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.tmp/
+.ipynb_checkpoints/
+*.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Local data and generated outputs
+data/raw/*
+data/raw/load/*
+data/cache/*
+data/cache/weather/*
+data/processed/*
+data/modeling/*
+data/demo/*
+models/*
+!data/raw/.gitkeep
+!data/raw/load/
+!data/raw/load/.gitkeep
+!data/cache/.gitkeep
+!data/cache/weather/
+!data/cache/weather/.gitkeep
+!data/processed/.gitkeep
+!data/modeling/
+!data/modeling/.gitkeep
+!data/demo/
+!data/demo/.gitkeep
+!data/demo/final_xgboost_error_rows.parquet
+!data/demo/final_xgboost_model_comparison.csv
+!data/demo/final_xgboost_feature_importance.csv
+!data/demo/final_xgboost_alert_thresholds.csv
+!models/
+!models/.gitkeep
+
+# Environments
+.env
+.streamlit/secrets.toml
+.venv/
+venv/
+
+# Local planning notes
+plan.md

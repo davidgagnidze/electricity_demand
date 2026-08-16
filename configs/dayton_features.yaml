@@ -1,0 +1,38 @@
+region: DAYTON
+
+input:
+  file: data/processed/dayton_usage_weather_cleaned.parquet
+  target_column: DAYTON_MW
+  timestamp_column: timestamp_local
+
+forecast:
+  horizons: [1, 24]
+  headline_horizons: [1, 24]
+
+splits:
+  train_end: "2015-12-31 23:00:00"
+  validation_start: "2016-01-01 00:00:00"
+  validation_end: "2016-12-31 23:00:00"
+  test_start: "2017-01-01 00:00:00"
+
+features:
+  load_lags: [1, 24, 168]
+  rolling_windows: [24, 168]
+
+feature_selection:
+  near_constant_std: 1.0e-12
+  correlation_threshold: 0.98
+  max_selected_weather: 12
+  min_selected_weather: 5
+  validation_mae_tolerance: 0.01
+  selection_horizons: [1, 24]
+  permutation_repeats: 3
+  permutation_sample_size: 2000
+  random_state: 42
+  hgb_max_iter: 20
+
+outputs:
+  modeling_features: data/modeling/dayton_modeling_features.parquet
+  metrics: data/modeling/dayton_baseline_metrics.csv
+  feature_importance: data/modeling/dayton_weather_feature_importance.csv
+  selected_features: data/modeling/dayton_selected_features.csv
